@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopWave — Demo E-commerce</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="./NST E‑Commerce Store.css">
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <div class="brand">NST Wave</div>
+    <div class="search">
+      <input id="searchInput" placeholder="Search products..." />
+    </div>
+    <button id="toggleCart" class="cart-btn">Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="controls">
+    <label>Sort:
+      <select id="sortSelect">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="name-asc">Name: A → Z</option>
+        <option value="name-desc">Name: Z → A</option>
+      </select>
+    </label>
+    <label>Category:
+      <select id="categorySelect">
+        <option value="all">All</option>
+      </select>
+    </label>
+  </section>
+
+  <section id="products" class="product-grid"></section>
+</main>
+
+<aside id="cartPane" class="cart-pane" aria-hidden="true">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button id="closeCart">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-footer">
+    <div>Subtotal: ₦<span id="cartSubtotal">0</span></div>
+    <button id="checkoutBtn" class="primary">Checkout (Simulate)</button>
+  </div>
+</aside>
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <button id="closeModal" class="modal-close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">© ShopWave Demo Marketplace</div>
+</footer>
+
+<script src="script.js"></script>
+<script src="./NST E‑Commerce Store.js"></script>
+</body>
+</html>

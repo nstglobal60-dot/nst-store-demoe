@@ -1,0 +1,352 @@
+/* Root variables */
+:root {
+  --primary: #ff9900;
+  --secondary: #333;
+  --bg: #f9f9f9;
+  --text: #111;
+  --muted: #666;
+  --card-bg: #fff;
+  --border-radius: 8px;
+  --transition: 0.3s;
+  --max-width: 1200px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Reset & global */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+  transition: background var(--transition), color var(--transition);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.header {
+  background: #fff;
+  box-shadow: var(--shadow);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background var(--transition);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--primary);
+  letter-spacing: 1px;
+  transition: color var(--transition);
+}
+
+.search input {
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  border: 1px solid #ccc;
+  width: 220px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 6px rgba(255,153,0,0.4);
+  outline: none;
+}
+
+.cart-btn {
+  background: var(--primary);
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+}
+
+.cart-btn:hover {
+  background: #e68a00;
+  transform: scale(1.05);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.controls label {
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+
+.controls select {
+  padding: 6px 10px;
+  margin-left: 4px;
+  border-radius: var(--border-radius);
+  border: 1px solid #ccc;
+  transition: border-color var(--transition);
+}
+
+.controls select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.card img:hover {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin: 8px 12px;
+  height: 40px;
+  overflow: hidden;
+}
+
+.card .price {
+  margin: 0 12px 8px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.card .actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px 12px;
+  gap: 6px;
+}
+
+.btn {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  background: #fff;
+  transition: var(--transition);
+  font-size: 0.85rem;
+}
+
+.btn:hover {
+  background: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+}
+
+.btn.primary:hover {
+  background: #e68a00;
+  transform: scale(1.05);
+}
+
+/* Cart Pane */
+.cart-pane {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 350px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.15);
+  transition: right var(--transition);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-pane.open {
+  right: 0;
+}
+
+.cart-header {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  transition: all 0.3s;
+}
+
+.cart-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+  transition: background var(--transition);
+}
+
+.cart-item:hover {
+  background: #f9f9f9;
+}
+
+.cart-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+}
+
+/* Cart footer */
+.cart-footer {
+  padding: 16px;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.modal.show {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: var(--border-radius);
+  max-width: 700px;
+  width: 90%;
+  padding: 20px;
+  position: relative;
+  transform: scale(0.95);
+  transition: transform var(--transition);
+}
+
+.modal.show .modal-content {
+  transform: scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #eee;
+  border: none;
+  padding: 4px 8px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: #ddd;
+}
+
+/* Footer */
+.footer {
+  background: #fff;
+  padding: 20px 0;
+  text-align: center;
+  color: var(--muted);
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.05);
+  transition: background var(--transition);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search input {
+    width: 140px;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cart-pane {
+    width: 100%;
+  }
+
+  .card img {
+    height: 160px;
+  }
+}
+
+/* Card fade-in + slide-up animation */
+.card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
